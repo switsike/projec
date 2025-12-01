@@ -11,6 +11,7 @@ import java.util.Scanner;//Importar clase Scanner
 public class Gatito {
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);//Varible de tipo Scanner
+		int turno=0;//Variable para contar los turnos
 		boolean continuar=true;
 		char[][] tablero=new char[3][3];//Se crea el tablero de 3x3
 
@@ -66,6 +67,7 @@ public class Gatito {
 				}
 			}
 			tablero[fila][columna]=jugador;//Se coloca la ficha en la posicion que se indico
+			turno++;//Se aumenta el contador de turnos
 			for(int i=0; i<tablero.length; i++) {//Se vuelve a imprimir el tablero, pero ahora con la ficha colocada
 				for(int j=0; j<tablero.length; j++) {
 					System.out.println("-------------");
@@ -80,26 +82,24 @@ public class Gatito {
 				}
 			}
 			System.out.println("Ficha colocada en el espacio: ("+(fila+1)+","+(columna+1)+")");//Se imprime la posicion en la que se coloco la ficha
-			if(tablero[0][0]=='X' && tablero[0][1]=='X' && tablero[0][2]=='X' || tablero[1][0]=='X' && tablero[1][1]=='X' && tablero[1][2]=='X' || tablero[2][0]=='X' && tablero[2][1]=='X' && tablero[2][2]=='X' || tablero[0][0]=='X' && tablero[1][0]=='X' && tablero[2][0]=='X' ||tablero[0][1]=='X' && tablero[1][1]=='X' && tablero[2][1]=='X' ||tablero[0][2]=='X' && tablero[1][2]=='X' && tablero[2][2]=='X' || tablero[0][0]=='X' && tablero[1][1]=='X' && tablero[2][2]=='X' ||tablero[0][2]=='X' && tablero[1][1]=='X' && tablero[2][0]=='X') {
+			if(tablero[0][0]=='X' && tablero[0][1]=='X' && tablero[0][2]=='X' || 
+			   tablero[1][0]=='X' && tablero[1][1]=='X' && tablero[1][2]=='X' ||
+			   tablero[2][0]=='X' && tablero[2][1]=='X' && tablero[2][2]=='X' ||
+			   tablero[0][0]=='X' && tablero[1][0]=='X' && tablero[2][0]=='X' ||
+			   tablero[0][1]=='X' && tablero[1][1]=='X' && tablero[2][1]=='X' ||
+			   tablero[0][2]=='X' && tablero[1][2]=='X' && tablero[2][2]=='X' ||
+			   tablero[0][0]=='X' && tablero[1][1]=='X' && tablero[2][2]=='X' ||
+			   tablero[0][2]=='X' && tablero[1][1]=='X' && tablero[2][0]=='X') {
 				System.out.println("El jugador 1 gano!");//Se verifica si el jugador 1 gano
 				continuar=false;
 			}
 			else
 			{
-				for(int i=0; i<tablero.length; i++) {//Se valida si hay empate
-					for(int j=0; j<tablero.length; j++) {
-						if(tablero[i][j]==' ') {
-							
-						} else {
-							if(tablero[0][0]!=' ' && tablero[0][1]!=' ' && tablero[0][2]!=' ' && tablero[1][0]!=' ' && tablero[1][1]!=' ' && tablero[1][2]!=' ' && tablero[2][0]!=' ' && tablero[2][1]!=' ' && tablero[2][2]!=' ') {
-								continuar=false;
-							}
-							System.out.println("Empate!");
-
+				if(turno==9) {//Se verifica si ya se han jugado 9 turnos, lo que significa que el tablero esta lleno y el juego termina en empate
+					System.out.println("Empate!");
+					continuar=false;
 						}
 					}
-				}
-			}
 			if(continuar)//Si el juego no se termino, empieza el turno del segundo jugador
 			{
 				System.out.println("Jugador 2 ingrese un numero de fila(1-3):");//Se pide al segundo jugador que elija la posicion de la fila en el que pondra la ficha
@@ -154,12 +154,19 @@ public class Gatito {
 					}
 				}
 				System.out.println("Ficha colocada en el espacio: ("+(fila+1)+","+(columna+1)+")");//Se indica la posicion en la que se coloco la ficha
-				if(tablero[0][0]=='O' && tablero[0][1]=='O' && tablero[0][2]=='O' || tablero[1][0]=='O' && tablero[1][1]=='O' && tablero[1][2]=='O' || tablero[2][0]=='O' && tablero[2][1]=='O' && tablero[2][2]=='O' || tablero[0][0]=='O' && tablero[1][0]=='O' && tablero[2][0]=='O' ||tablero[0][1]=='O' && tablero[1][1]=='O' && tablero[2][1]=='O' ||tablero[0][2]=='O' && tablero[1][2]=='O' && tablero[2][2]=='O' || tablero[0][0]=='O' && tablero[1][1]=='O' && tablero[2][2]=='O' ||tablero[0][2]=='O' && tablero[1][1]=='O' && tablero[2][0]=='O') {
+				if(tablero[0][0]=='O' && tablero[0][1]=='O' && tablero[0][2]=='O' ||
+				   tablero[1][0]=='O' && tablero[1][1]=='O' && tablero[1][2]=='O' ||
+				   tablero[2][0]=='O' && tablero[2][1]=='O' && tablero[2][2]=='O' ||
+				   tablero[0][0]=='O' && tablero[1][0]=='O' && tablero[2][0]=='O' ||
+				   tablero[0][1]=='O' && tablero[1][1]=='O' && tablero[2][1]=='O' ||
+				   tablero[0][2]=='O' && tablero[1][2]=='O' && tablero[2][2]=='O' ||
+				   tablero[0][0]=='O' && tablero[1][1]=='O' && tablero[2][2]=='O' ||
+				   tablero[0][2]=='O' && tablero[1][1]=='O' && tablero[2][0]=='O') {
 					System.out.println("El jugador 2 gano!");//Se verifica si el jugador 2 gano
 					continuar=false;
 				}
 			}
-
+			turno++;
 			//Si el juego no se ha terminado, el ciclo se repite
 		} while(continuar);
 		System.out.println("Gracias por jugar");
