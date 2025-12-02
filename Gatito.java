@@ -14,6 +14,10 @@ public class Gatito {
 		int turno=0;//Variable para contar los turnos
 		boolean continuar=true;
 		char[][] tablero=new char[3][3];//Se crea el tablero de 3x3
+		System.out.print("Nombre jugador 1: ");
+		String nom1=sc.nextLine();
+		System.out.print("Nombre jugador 2: ");
+		String nom2=sc.nextLine();
 
 		for(int i=0; i<tablero.length; i++)
 			for(int j=0; j<tablero.length; j++) {
@@ -29,40 +33,40 @@ public class Gatito {
 			System.out.println("\n-------------");
 		}
 		do {
-			System.out.println("Jugador 1 ingrese un numero de fila(1-3):");//Se pide al primer jugador que elija la posicion de la fila en el que pondra la ficha
+			System.out.println("Jugador "+nom1+" ingrese un numero de fila(1-3):");//Se pide al primer jugador que elija la posicion de la fila en el que pondra la ficha
 			int fila=sc.nextInt()-1;
 			while(fila<0 || fila>2) {//Validacion para que el numero de fila este entre 1 y 3
 				System.out.println("Numero invalido, intente de nuevo.");
 				System.out.println("");
-				System.out.println("Jugador 1 ingrese denuevo un numero de fila(1-3):");
+				System.out.println("Jugador "+nom1+" ingrese denuevo un numero de fila(1-3):");
 				fila=sc.nextInt()-1;
 			}
-			System.out.println("Jugador 1 ingrese un numero de columna(1-3):");//Se pide al primer jugador que elija la posicion de la columna en el que pondra la ficha
+			System.out.println("Jugador "+nom1+" ingrese un numero de columna(1-3):");//Se pide al primer jugador que elija la posicion de la columna en el que pondra la ficha
 			int columna=sc.nextInt()-1;
 			while(columna<0 || columna>2) { //Validacion para que el numero de columna este entre 1 y 3
 				System.out.println("Numero invalido, intente de nuevo.");
 				System.out.println("");
-				System.out.println("Jugador 1 ingrese denuevo un numero de columna(1-3):");
+				System.out.println("Jugador "+nom1+" ingrese denuevo un numero de columna(1-3):");
 				columna=sc.nextInt()-1;
 			}
 			char jugador='X';//variable que representa la ficha de los jugadores
 			while(tablero[fila][columna]=='X' || tablero[fila][columna]=='O') {//Validacion para que no se pueda colocar una ficha en un lugar ocupado
 				System.out.println("Espacio ocupado, intente de nuevo.");
 				System.out.println("");
-				System.out.println("Jugador 1 ingrese denuevo un numero de fila(1-3):");//Se pide de nuevo las posiciones de las fichas
+				System.out.println("Jugador "+nom1+" ingrese denuevo un numero de fila(1-3):");//Se pide de nuevo las posiciones de las fichas
 				fila=sc.nextInt()-1;
 				while(fila<0 || fila>2) {//Validacion para que el numero de fila este entre 1 y 3
 					System.out.println("Numero invalido, intente de nuevo.");
 					System.out.println("");
-					System.out.println("Jugador 1 ingrese denuevo un numero de fila(1-3):");
+					System.out.println("Jugador "+nom1+" ingrese denuevo un numero de fila(1-3):");
 					fila=sc.nextInt()-1;
 				}
-				System.out.println("Jugador 1 ingrese denuevo un numero de columna(1-3):");
+				System.out.println("Jugador "+nom1+" ingrese denuevo un numero de columna(1-3):");
 				columna=sc.nextInt()-1;
 				while(columna<0 || columna>2) { //Validacion para que el numero de columna este entre 1 y 3
 					System.out.println("Numero invalido, intente de nuevo.");
 					System.out.println("");
-					System.out.println("Jugador 1 ingrese denuevo un numero de columna(1-3):");
+					System.out.println("Jugador "+nom1+" ingrese denuevo un numero de columna(1-3):");
 					columna=sc.nextInt()-1;
 				}
 			}
@@ -90,7 +94,7 @@ public class Gatito {
 			   tablero[0][2]=='X' && tablero[1][2]=='X' && tablero[2][2]=='X' ||
 			   tablero[0][0]=='X' && tablero[1][1]=='X' && tablero[2][2]=='X' ||
 			   tablero[0][2]=='X' && tablero[1][1]=='X' && tablero[2][0]=='X') {
-				System.out.println("El jugador 1 gano!");//Se verifica si el jugador 1 gano
+				System.out.println("El jugador "+nom1+" gano!");//Se verifica si el jugador 1 gano
 				continuar=false;
 			}
 			else
@@ -102,39 +106,39 @@ public class Gatito {
 					}
 			if(continuar)//Si el juego no se termino, empieza el turno del segundo jugador
 			{
-				System.out.println("Jugador 2 ingrese un numero de fila(1-3):");//Se pide al segundo jugador que elija la posicion de la fila en el que pondra la ficha
+				System.out.println("Jugador "+nom2+" ingrese un numero de fila(1-3):");//Se pide al segundo jugador que elija la posicion de la fila en el que pondra la ficha
 				fila=sc.nextInt()-1;
 				while(fila<0 || fila>2) {//Validacion para que el numero de fila este entre 1 y 3
 					System.out.println("Numero invalido, intentelo de nuevo.");
 					System.out.println("");
-					System.out.println("Jugador 2 ingrese denuevo un numero de fila(1-3):");
+					System.out.println("Jugador "+nom2+" ingrese denuevo un numero de fila(1-3):");
 					fila=sc.nextInt()-1;
 				}
-				System.out.println("Jugador 2 ingrese un numero de columna(1-3):");//Se pide al segundo jugador que elija la posicion de la columna en el que pondra la ficha
+				System.out.println("Jugador "+nom2+" ingrese un numero de columna(1-3):");//Se pide al segundo jugador que elija la posicion de la columna en el que pondra la ficha
 				columna=sc.nextInt()-1;
 				while(columna<0 || columna>2) { //Validacion para que el numero de columna este entre 1 y 3
 					System.out.println("Numero invalido, intente de nuevo.");
 					System.out.println("");
-					System.out.println("Jugador 2 ingrese denuevo un numero de columna(1-3):");
+					System.out.println("Jugador "+nom2+" ingrese denuevo un numero de columna(1-3):");
 					columna=sc.nextInt()-1;
 				}
 				while(tablero[fila][columna]=='X' || tablero[fila][columna]=='O') {//Validacion para que no se pueda colocar una ficha en un lugar ocupado
 					System.out.println("Espacio ocupado, intente de nuevo.");
 					System.out.println("");
-					System.out.println("Jugador 2 ingrese denuevo un numero de fila(1-3):");//Se pide de nuevo las posiciones de las fichas
+					System.out.println("Jugador "+nom2+" ingrese denuevo un numero de fila(1-3):");//Se pide de nuevo las posiciones de las fichas
 					fila=sc.nextInt()-1;
 					while(fila<0 || fila>2) {//Validacion para que el numero de fila este entre 1 y 3
 						System.out.println("Numero invalido, intentelo de nuevo.");
 						System.out.println("");
-						System.out.println("Jugador 2 ingrese denuevo un numero de fila(1-3):");
+						System.out.println("Jugador "+nom2+" ingrese denuevo un numero de fila(1-3):");
 						fila=sc.nextInt()-1;
 					}
-					System.out.println("Jugador 2 ingrese denuevo un numero de columna(1-3):");
+					System.out.println("Jugador "+nom2+" ingrese denuevo un numero de columna(1-3):");
 					columna=sc.nextInt()-1;
 					while(columna<0 || columna>2) { //Validacion para que el numero de columna este entre 1 y 3
 						System.out.println("Numero invalido, intente de nuevo.");
 						System.out.println("");
-						System.out.println("Jugador 2 ingrese denuevo un numero de columna(1-3):");
+						System.out.println("Jugador "+nom2+" ingrese denuevo un numero de columna(1-3):");
 						columna=sc.nextInt()-1;
 					}
 				}
@@ -162,7 +166,7 @@ public class Gatito {
 				   tablero[0][2]=='O' && tablero[1][2]=='O' && tablero[2][2]=='O' ||
 				   tablero[0][0]=='O' && tablero[1][1]=='O' && tablero[2][2]=='O' ||
 				   tablero[0][2]=='O' && tablero[1][1]=='O' && tablero[2][0]=='O') {
-					System.out.println("El jugador 2 gano!");//Se verifica si el jugador 2 gano
+					System.out.println("El jugador "+nom2+" gano!");//Se verifica si el jugador 2 gano
 					continuar=false;
 				}
 			}
